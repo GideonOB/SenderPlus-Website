@@ -169,4 +169,10 @@ Local Next.js does not store Netlify submissions. Use a Netlify deployment for e
 
 ### Ghana landscape
 
-Replace the contents of #ghana-landscape in src/app/coverage/page.tsx with the approved responsive media. Keep the surrounding two-column layout, heading and map. Reserve the asset's aspect ratio, load it near the viewport and retain a static poster for reduced motion or failed loading. Provide a pause control for continuous motion and an accessible description if it communicates additional information.
+The nationwide vision section on `/coverage#ghana-landscape` uses `src/components/sections/ghana-landscape.tsx`. Copy SenderPlus-Animations exports `loop.webm`, `loop.mp4` and `poster.webp` to `public/maps/connected-ghana.{webm,mp4,webp}` respectively. Keep the square aspect ratio and the future-facing caption. The silent 20-second film pauses offscreen or in a hidden tab. Reduced motion starts on the poster and allows manual playback.
+
+The speaker button assigns the audio source on first activation. Playback fades to 25% over 850 ms. Muting fades out over 320 ms and pauses in place. Resume continues from there, and replay starts at zero after natural completion. Hiding the page pauses playback. Leaving the route releases the audio. The video loop never seeks or restarts the anthem.
+
+The website reuses `public/audio/ghana-national-anthem.mp3` (*God Bless Our Homeland Ghana*, instrumental). [Open Assets Hub](https://github.com/open-assets-hub/national-anthems) lists the U.S. Navy Band recording from Wikimedia Commons and describes it as a public-domain U.S. government work. This is the upstream attribution, not an independent rights determination. The [original MP3 URL](https://raw.githubusercontent.com/open-assets-hub/national-anthems/main/anthems/gh/anthem.mp3) is for provenance only. Playback is local.
+
+For a release check, open the coverage page at desktop and phone sizes. Confirm no MP3 request before pressing the speaker. Use Enter and Space to play, mute and resume. Let the anthem finish across two video loops, replay it, then leave the page and listen for silence. Repeat with reduced motion and with the audio URL blocked. Verify that motion can still be controlled independently.

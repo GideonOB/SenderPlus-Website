@@ -1,3 +1,4 @@
+import { GhanaLandscape } from "@/components/sections/ghana-landscape";
 import Link from "next/link";
 import { CoverageForm } from "@/components/sections/launch-modal";
 import Image from "next/image";
@@ -46,7 +47,7 @@ export default function CoveragePage() {
           <h2 className="mt-5 text-6xl font-bold leading-[.95] tracking-[-.055em] lg:text-8xl">A more connected Ghana.</h2>
           <p className="mt-6 max-w-md text-lg leading-8 text-white/80">Our ambition is to grow region by region until a reliable pickup is within reach of homes, campuses and shops across Ghana.</p>
         </div>
-        <div id="ghana-landscape" className="border-l-4 border-sender-blue pl-8 text-4xl font-bold tracking-tight text-sender-blue">Our goal is to reach all 16 regions.</div>
+        <GhanaLandscape />
       </Container>
     </Section>
   </>;
