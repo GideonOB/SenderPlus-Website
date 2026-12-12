@@ -23,7 +23,12 @@ body {
 }
 
 .editorial-link::after {
-  content: "↗";
+  content: "";
+  display: inline-block;
+  width: .8em;
+  height: .8em;
+  background: currentColor;
+  clip-path: polygon(10% 0,100% 0,100% 90%,85% 90%,85% 26%,12% 100%,0 88%,74% 15%,10% 15%);
   margin-left: 0.55rem;
   transition: transform 180ms ease;
 }
@@ -37,4 +42,28 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+}
+
+.launch-fields label { min-width: 0; }
+.launch-fields :is(input, select) {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: .25rem;
+  background: white;
+  border: 1px solid #777;
+  border-radius: .375rem;
+  padding: .5rem;
+  font-size: 1rem;
+  font-weight: 400;
+}
+html:has(.launch-dialog[open]) { overflow: hidden; }
+.launch-dialog {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 160ms, transform 160ms, display 160ms allow-discrete, overlay 160ms allow-discrete;
+}
+.launch-dialog[open] { opacity: 1; transform: none; }
+@starting-style {
+  .launch-dialog[open] { opacity: 0; transform: translateY(12px); }
 }

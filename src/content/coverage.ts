@@ -13,12 +13,10 @@ export const coverageRoadmap = [
     timing: undefined,
     color: "bg-sender-red",
   },
-  {
-    region: "Other regions",
-    status: "future-expansion",
-    label: "Future expansion",
-    timing: undefined,
-    color: "bg-mist",
-  },
 ] as const;
 
+export const regions = [
+  "Ahafo", "Ashanti", "Bono", "Bono East", "Central", "Eastern", "Greater Accra",
+  "North East", "Northern", "Oti", "Savannah", "Upper East", "Upper West",
+  "Volta", "Western", "Western North",
+];

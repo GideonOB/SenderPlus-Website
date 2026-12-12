@@ -87,19 +87,7 @@ Primary role:
 - explain coverage carefully
 - connect visitors to the existing app
 
-Recommended section order:
-
-1. Global navigation
-2. Hero
-3. Simple delivery journey
-4. Students and Business audience split
-5. How it works
-6. Coverage story
-7. Trust / technology
-8. Existing app preview / handoff
-9. Ghanaian brand story
-10. Final CTA
-11. Footer
+Use exactly three sections between navigation and footer, as detailed in section 9.
 
 Hero direction:
 
@@ -169,28 +157,9 @@ Primary goal:
 
 Explain the intra-regional model clearly without overstating operational reach.
 
-Headline direction:
+Show Greater Accra as the planned first market in 2027 and Ashanti as the next planned region without a date. Use the static national map and the roadmap in `src/content/coverage.ts`.
 
-> Send anywhere in your region.
-
-Supporting message:
-
-> Sender+ is rolling out region by region.
-
-Coverage data should be centralized in a content/config file and support statuses such as:
-
-- active
-- launching
-- coming-soon
-
-Do not fabricate live regions.
-
-Suggested FAQ topics:
-
-- What does intra-regional mean?
-- Can I send between two different regions?
-- How do I know whether my location is covered?
-- Will Sender+ expand to more areas?
+Collect regional demand at `/coverage#demand` using the same registration form as the launch dialog. End with a separate nationwide vision. The README describes the future landscape integration.
 
 ### `/about` — About Sender+
 
@@ -370,90 +339,11 @@ Use accurate wording:
 
 ## 9. Homepage content direction
 
-### Hero
+1. Lead with the courier photo, same-region promise, planned Greater Accra launch in 2027, Send and Track links and a manual launch updates button.
+2. Explain pickup, visibility and handoff alongside the shop photo. Link to Students and Business and include everyday senders.
+3. Illustrate booking, pickup, tracking and delivery confirmation. Link to the app, Coverage and Help.
 
-Functional message first.
-
-Recommended direction:
-
-> Your package. Anywhere in your region. Delivered.
-
-Supporting idea:
-
-> Fast, secure, tech-enabled package delivery for students, businesses, and everyday senders in Ghana.
-
-Avoid “nationwide” unless confirmed.
-
-### Simple promise
-
-Three-stage language:
-
-- Pickup — We collect your package.
-- Track — Stay informed as it moves.
-- Delivered — Securely handed over at its destination.
-
-### Audience split
-
-Students:
-
-> Campus life is busy enough.
-
-Business:
-
-> You sell it. We deliver it.
-
-These should be major storytelling sections rather than small utility cards.
-
-### How it works
-
-Recommended steps:
-
-1. Tell us where
-2. We pick it up
-3. Follow the journey
-4. Delivered
-
-### Coverage
-
-Core message:
-
-> Built to move your region.
-
-Supporting language:
-
-> Sender+ is rolling out region by region.
-
-### App connection
-
-Headline direction:
-
-> Delivery, right in your hands.
-
-Use real app screenshots once supplied. Do not fabricate screens.
-
-### Brand story
-
-Headline direction:
-
-> Built in Ghana. Built for how Ghana moves.
-
-Use the tagline in this section or footer:
-
-> Bridging Ghana One Package at a Time.
-
-### Final CTA
-
-Headline direction:
-
-> Ready to send?
-
-Primary:
-
-> Send a Package
-
-Secondary:
-
-> Track a Package
+Registration is optional. Keep the full page available when visitors dismiss the dialog. Keep detailed rollout, company and audience stories on their own pages.
 
 ## 10. SEO direction
 

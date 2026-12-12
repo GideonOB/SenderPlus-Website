@@ -1,3 +1,4 @@
+import { LaunchButton } from "@/components/sections/launch-modal";
 import Link from "next/link";
 import Image from "next/image";
 import type { Metadata } from "next";
@@ -6,24 +7,12 @@ import { Container } from "@/components/ui/container";
 import { Section } from "@/components/ui/section";
 import { getAppUrl } from "@/lib/app-links";
 
-const promise = [
-  { number: "01", title: "Pickup", copy: "We collect your package." },
-  { number: "02", title: "Track", copy: "Stay informed as it moves." },
-  { number: "03", title: "Delivered", copy: "Securely handed over at its destination." },
+const steps = [
+  ["Book your delivery.", "M5 4h14v18H5z M9 2h6v4H9z M9 11h6 M9 16h4"],
+  ["We pick up your package.", "M2 7l10-5 10 5v10l-10 5-10-5z M2 7l10 5 10-5 M12 12v10 M7 4.5l10 5"],
+  ["Track its journey.", "M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0 M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0"],
+  ["Receive confirmation of delivery.", "M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0 M7 12l3 3 7-7"],
 ];
-
-const journey = [
-  { number: "01", title: "Tell us where", copy: "Share the pickup and destination in Sender+." },
-  { number: "02", title: "We pick it up", copy: "Your package begins its journey." },
-  { number: "03", title: "Follow the journey", copy: "Stay close to its progress." },
-  { number: "04", title: "Delivered", copy: "Your package reaches its recipient." },
-];
-
-const experience = [
-  ["Visible", "Designed to keep senders close to every delivery."],
-  ["Secure", "Careful handling and verified delivery where supported."],
-  ["Human", "Clear updates backed by customer-centered care."],
-] as const;
 
 export const metadata: Metadata = {
   title: "Send Anywhere in Your Region",
@@ -32,58 +21,54 @@ export const metadata: Metadata = {
 
 export default function Home() {
   return <>
-    <section className="relative overflow-hidden bg-ink text-white">
-      <Container className="grid min-h-[calc(100svh-5rem)] items-center gap-10 pb-12 pt-12 md:pb-16 md:pt-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-0 lg:pb-0 lg:pt-0">
-        <div className="relative z-10 py-4 lg:py-20">
-          <p className="mb-6 text-xs font-bold uppercase tracking-[0.2em] text-sender-blue">Delivery, built for your region</p>
-          <h1 className="max-w-3xl font-display text-[clamp(3.45rem,8vw,7.9rem)] font-bold leading-[0.86] tracking-[-0.065em] text-balance">Your package.<br /><span className="text-sender-blue">Anywhere</span> in your region.<br /><span className="text-sender-red">Delivered.</span></h1>
-          <p className="mt-8 max-w-xl text-base leading-7 text-white/72 sm:text-lg sm:leading-8">Fast, secure, tech-enabled package delivery built for students, businesses, and everyday senders in Ghana.</p>
-          <div className="mt-9 flex flex-wrap gap-3"><Button href={getAppUrl("send")} className="bg-sender-blue text-ink hover:bg-white">Send a Package</Button><Button href={getAppUrl("track")} variant="secondary" className="border-white/30 text-white hover:border-white hover:bg-white hover:text-ink">Track a Package</Button></div>
-        </div>
-        <div className="relative -mx-5 h-[clamp(17rem,68vw,32rem)] overflow-hidden sm:-mx-8 md:h-[32rem] lg:mx-0 lg:h-[calc(100svh-5rem)] lg:min-h-[650px]">
-          <Image src="/images/hero-package.jpg" alt="A Sender+ delivery representative holding a package beside a branded delivery vehicle" fill priority sizes="(min-width: 1024px) 55vw, 100vw" className="object-cover object-[48%_center] sm:object-[50%_center] lg:object-[47%_center] xl:object-center" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink/45 via-transparent to-transparent" aria-hidden="true" />
-          <p className="absolute bottom-5 right-5 max-w-[13rem] text-right text-xs font-semibold leading-5 text-white/90 sm:bottom-8 sm:right-8">Bridging Ghana<br />One Package at a Time.</p>
+    <section className="relative bg-ink text-white">
+      <div className="relative h-[clamp(13rem,63vw,26rem)] lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[49%]">
+        <Image src="/images/hero-package.jpg" alt="A Sender+ courier holding a parcel beside a branded van" fill priority sizes="(min-width:1024px) 49vw, 100vw" className="object-cover object-[38%_45%]" />
+      </div>
+      <Container>
+        <div className="py-9 sm:py-14 lg:w-1/2 lg:py-24 lg:pr-8">
+          <p className="text-xs font-bold uppercase tracking-[.15em] text-sender-blue">Planned launch · Greater Accra · 2027</p>
+          <h1 className="mt-6 text-[clamp(2.7rem,11.8vw,5.75rem)] font-bold leading-[.96] tracking-[-.06em] lg:text-[min(6.25vw,5.75rem)]">Your package.<br /><span className="text-sender-blue">Anywhere in<br />your region.</span><br />Delivered<span className="text-sender-blue">.</span></h1>
+          <p className="mt-6 max-w-md leading-7 text-white/80 sm:text-lg">Sender+ is building a simpler, more reliable way for individuals, students and businesses to send and receive packages across Ghana.</p>
+          <div className="mt-7 flex flex-wrap gap-3">
+            <Button href={getAppUrl("send")} className="bg-sender-blue! px-3! text-ink! hover:bg-white! sm:px-6!">Send a Package</Button>
+            <Button href={getAppUrl("track")} variant="secondary" className="border-white/50! px-3! text-white! hover:text-ink! sm:px-6!">Track a Package</Button>
+          </div>
+          <LaunchButton />
         </div>
       </Container>
     </section>
-
-    <section aria-labelledby="promise-title" className="bg-white py-16 sm:py-20">
-      <Container><div className="flex flex-col justify-between gap-5 border-b border-ink/15 pb-8 sm:flex-row sm:items-end"><div><p className="text-xs font-extrabold uppercase tracking-[0.18em] text-sender-red">The simple promise</p><h2 id="promise-title" className="mt-3 font-display text-3xl font-bold tracking-[-0.04em] sm:text-4xl">From here to there.</h2></div><p className="max-w-sm text-sm leading-6 text-charcoal">A clear delivery experience, from the moment your package is collected to the moment it arrives.</p></div>
-      <ol className="grid md:grid-cols-3">{promise.map((item) => <li key={item.number} className="group border-b border-ink/15 py-8 md:border-b-0 md:border-r md:px-8 md:first:pl-0 md:last:border-r-0"><span className="text-xs font-bold text-sender-red">{item.number}</span><h3 className="mt-10 font-display text-3xl font-bold tracking-[-0.04em] transition-transform group-hover:translate-x-1">{item.title}</h3><p className="mt-2 text-charcoal">{item.copy}</p></li>)}</ol></Container>
-    </section>
-
-    <Section aria-labelledby="audiences-title">
-      <Container><header className="mb-12 grid gap-5 md:grid-cols-2 md:items-end"><div><p className="text-xs font-extrabold uppercase tracking-[0.18em] text-sender-red">Made for the way you send</p><h2 id="audiences-title" className="mt-4 max-w-xl font-display text-5xl font-bold leading-[0.95] tracking-[-0.055em] sm:text-6xl">One delivery partner. Many reasons to move.</h2></div><p className="max-w-md text-lg leading-8 text-charcoal md:justify-self-end">From a single personal package to the orders that keep a local business moving.</p></header>
-      <div className="grid gap-6 lg:grid-cols-[0.92fr_1.08fr]">
-        <article className="flex min-h-[30rem] flex-col justify-between bg-sender-blue p-7 sm:p-10 lg:min-h-[38rem]"><p className="text-xs font-extrabold uppercase tracking-[0.18em]">Students</p><div><h3 className="font-display text-5xl font-bold leading-[0.92] tracking-[-0.055em] sm:text-6xl">Campus life is busy enough.</h3><p className="mt-6 max-w-lg text-lg leading-8 text-ink/75">Sender+ makes moving and receiving packages simpler between home, campus, shops, hostels, and people within supported areas.</p><Link href="/students" className="editorial-link mt-8 inline-flex border-b border-ink pb-1 text-sm font-extrabold">Explore Sender+ for Students</Link></div></article>
-        <article className="flex min-h-[30rem] flex-col justify-between bg-ink p-7 text-white sm:p-10 lg:min-h-[38rem]"><p className="text-xs font-extrabold uppercase tracking-[0.18em] text-sender-blue">Business</p><div><h3 className="max-w-2xl font-display text-5xl font-bold leading-[0.92] tracking-[-0.055em] sm:text-6xl">You sell it.<br />We deliver it.</h3><p className="mt-6 max-w-xl text-lg leading-8 text-white/68">For online sellers, WhatsApp and Instagram merchants, shops, SMEs, and local businesses that want a more professional way to fulfill orders.</p><Link href="/business" className="editorial-link mt-8 inline-flex border-b border-sender-blue pb-1 text-sm font-extrabold text-sender-blue">Sender+ for Business</Link></div></article>
-      </div></Container>
+    <Section>
+      <Container className="grid items-center gap-10 md:grid-cols-2 lg:gap-20">
+        <Image src="/images/business_handoff.png" alt="A smiling Sender+ courier handing a parcel to a customer outside a shop" width={1500} height={1000} sizes="(min-width:768px) 46vw, 100vw" className="w-full" />
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[.18em] text-sender-red">What is Sender+?</p>
+          <h2 className="mt-4 text-5xl font-bold leading-none tracking-[-.05em] lg:text-6xl">From your door to theirs.</h2>
+          <p className="mt-6 max-w-lg text-lg leading-8 text-charcoal">Sender+ is a delivery platform for trips within the same region. You’ll be able to arrange pickup, follow your parcel and know when it arrives.</p>
+          <p className="mt-5 max-w-lg leading-7">For <Link className="font-bold underline underline-offset-4" href="/students">students</Link> receiving essentials on campus, <Link className="font-bold underline underline-offset-4" href="/business">businesses</Link> sending orders and everyday senders getting a gift to a friend.</p>
+        </div>
+      </Container>
     </Section>
-
-    <Section aria-labelledby="journey-title" className="bg-white">
-      <Container><div className="grid gap-12 lg:grid-cols-[0.7fr_1.3fr] lg:gap-24"><header><p className="text-xs font-extrabold uppercase tracking-[0.18em] text-sender-red">How it works</p><h2 id="journey-title" className="mt-4 font-display text-5xl font-bold leading-[0.95] tracking-[-0.055em] sm:text-6xl">Four clear steps. One simple journey.</h2></header><ol className="border-t border-ink/20">{journey.map((step) => <li key={step.number} className="grid grid-cols-[2.5rem_1fr] gap-4 border-b border-ink/20 py-6 sm:grid-cols-[4rem_1fr_1fr] sm:items-center"><span className="text-xs font-bold text-sender-red">{step.number}</span><h3 className="font-display text-2xl font-bold tracking-[-0.035em]">{step.title}</h3><p className="col-start-2 text-sm leading-6 text-charcoal sm:col-start-auto">{step.copy}</p></li>)}</ol></div></Container>
-    </Section>
-
-    <Section aria-labelledby="coverage-title" className="relative overflow-hidden bg-sender-blue">
-      <Container className="relative"><div aria-hidden="true" className="absolute -right-12 -top-24 font-display text-[20rem] font-black leading-none text-white/18">+</div><div className="relative grid gap-12 lg:grid-cols-2 lg:items-end"><div><p className="text-xs font-extrabold uppercase tracking-[0.18em]">Coverage</p><h2 id="coverage-title" className="mt-4 max-w-2xl font-display text-6xl font-bold leading-[0.9] tracking-[-0.06em] sm:text-7xl">Built to move your region.</h2></div><div className="max-w-xl lg:justify-self-end"><p className="text-xl leading-8">Sender+ is designed to move packages between pickup and delivery locations within the same Ghanaian region.</p><p className="mt-5 text-2xl font-bold">Rolling out region by region.</p><Link href="/coverage" className="editorial-link mt-8 inline-flex border-b border-ink pb-1 text-sm font-extrabold">Explore Coverage</Link></div></div></Container>
-    </Section>
-
-    <Section aria-labelledby="trust-title">
-      <Container><div className="grid gap-10 lg:grid-cols-[1fr_1.15fr] lg:gap-24"><header><p className="text-xs font-extrabold uppercase tracking-[0.18em] text-sender-red">Trust, by design</p><h2 id="trust-title" className="mt-4 font-display text-5xl font-bold leading-[0.95] tracking-[-0.055em] sm:text-6xl">Know your package is in good hands.</h2><p className="mt-6 max-w-xl text-lg leading-8 text-charcoal">The Sender+ experience is designed around visibility, thoughtful handling, clear communication, and customer care.</p></header><div className="divide-y divide-ink/20 border-y border-ink/20">{experience.map(([title, copy], index) => <article key={title} className="grid grid-cols-[3rem_1fr] gap-4 py-7 sm:grid-cols-[4rem_0.45fr_1fr] sm:items-center"><span className="text-xs font-bold text-sender-red">0{index + 1}</span><h3 className="font-display text-2xl font-bold">{title}</h3><p className="col-start-2 text-sm leading-6 text-charcoal sm:col-start-auto">{copy}</p></article>)}</div></div></Container>
-    </Section>
-
-    <Section aria-labelledby="app-title" className="overflow-hidden bg-ink text-white">
-      <Container><div className="grid items-center gap-14 lg:grid-cols-2 lg:gap-24"><div><p className="text-xs font-extrabold uppercase tracking-[0.18em] text-sender-blue">Sender+ digital experience</p><h2 id="app-title" className="mt-4 font-display text-6xl font-bold leading-[0.9] tracking-[-0.06em] sm:text-7xl">Delivery, right in your hands.</h2><p className="mt-7 max-w-lg text-lg leading-8 text-white/68">Manage your delivery through the standalone Sender+ experience. The website keeps the handoff simple, so you can continue where sending and tracking happen.</p><Button href={getAppUrl("send")} className="mt-9 bg-sender-blue text-ink hover:bg-white">Open Sender+</Button></div>
-      <div className="relative mx-auto w-full max-w-md py-6" aria-label="Presentation placeholder for the Sender+ digital experience"><div className="absolute inset-y-0 left-1/2 w-px bg-sender-blue/30" /><div className="relative ml-auto w-[82%] border border-white/20 bg-white p-5 text-ink shadow-2xl sm:p-7"><div className="flex items-center justify-between border-b border-ink/15 pb-5"><Image src="/brand/senderplus-logo.png" alt="Sender+" width={784} height={303} className="h-auto w-24" /><span className="h-2 w-2 rounded-full bg-sender-blue" /></div><div className="py-12 sm:py-16"><p className="text-xs font-bold uppercase tracking-[0.18em] text-sender-red">Your delivery</p><p className="mt-3 font-display text-3xl font-bold tracking-[-0.045em]">Ready when you are.</p><div className="mt-10 h-1 w-full bg-mist"><div className="h-full w-2/3 bg-sender-blue" /></div></div><p className="border-t border-ink/15 pt-5 text-xs text-charcoal">Presentation placeholder · App visuals to come</p></div></div></div></Container>
-    </Section>
-
-    <Section aria-labelledby="ghana-title" className="bg-white">
-      <Container><div className="grid gap-12 lg:grid-cols-[1.2fr_0.8fr] lg:items-end"><div><p className="text-xs font-extrabold uppercase tracking-[0.18em] text-sender-red">Our point of view</p><h2 id="ghana-title" className="mt-4 max-w-4xl font-display text-6xl font-bold leading-[0.9] tracking-[-0.06em] sm:text-7xl lg:text-8xl">Built in Ghana.<br /><span className="text-sender-red">Built for how Ghana moves.</span></h2></div><div className="max-w-lg lg:justify-self-end"><p className="text-lg leading-8 text-charcoal">Modern delivery technology, grounded in local understanding and shaped around trust, care, and the people behind every package.</p><p className="mt-8 font-display text-2xl font-bold tracking-[-0.03em]">Bridging Ghana One Package at a Time.</p></div></div></Container>
-    </Section>
-
-    <Section aria-labelledby="final-title" className="bg-sender-red text-white">
-      <Container><div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end"><div><p className="text-xs font-extrabold uppercase tracking-[0.18em] text-white/70">Start a delivery</p><h2 id="final-title" className="mt-4 font-display text-7xl font-bold leading-[0.9] tracking-[-0.06em] sm:text-8xl">Ready to send?</h2></div><div className="flex flex-wrap gap-3"><Button href={getAppUrl("send")} variant="light">Send a Package</Button><Button href={getAppUrl("track")} variant="secondary" className="border-white/40 text-white hover:border-white hover:bg-white hover:text-ink">Track a Package</Button></div></div></Container>
+    <Section className="bg-sender-blue">
+      <Container>
+        <h2 className="text-5xl font-bold tracking-[-.05em] sm:text-7xl">How it works</h2>
+        <ol className="my-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
+          {steps.map(([step, icon], i) =>
+            <li key={step} className="border-t border-ink/45 pt-4">
+              <div className="flex items-center justify-between text-sm font-bold">
+                0{i+1}
+                <svg aria-hidden="true" className="size-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round"><path d={icon} /></svg>
+              </div>
+              <h3 className="mt-4 max-w-xs text-2xl font-bold leading-tight tracking-tight sm:mt-10">{step}</h3>
+            </li>)}
+        </ol>
+        <div className="flex flex-wrap items-center gap-x-7 gap-y-4 text-sm font-bold">
+          <Button href={getAppUrl("send")}>Send a Package</Button>
+          <Link href={getAppUrl("track")} className="editorial-link">Track a Package</Link>
+          <Link href="/coverage" className="editorial-link">See planned coverage</Link>
+          <Link href="/help" className="editorial-link">Questions about sending?</Link>
+        </div>
+      </Container>
     </Section>
   </>;
 }

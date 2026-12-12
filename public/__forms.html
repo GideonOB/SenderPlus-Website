@@ -2,7 +2,7 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <title>Sender+ Help Form</title>
+    <title>Sender+ Forms</title>
   </head>
   <body>
     <form name="senderplus-help" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
@@ -22,6 +22,22 @@
         <option value="Other">Other</option>
       </select>
       <textarea name="message"></textarea>
+      <input type="text" name="bot-field" />
+    </form>
+    <form name="senderplus-launch-interest" method="POST" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="senderplus-launch-interest" />
+      <input type="hidden" name="source" />
+      <input type="hidden" name="page-path" />
+      <input type="hidden" name="consent-version" />
+      <input type="hidden" name="utm_source" />
+      <input type="hidden" name="utm_medium" />
+      <input type="hidden" name="utm_campaign" />
+      <input type="text" name="region" />
+      <input type="text" name="town" />
+      <input type="text" name="category" />
+      <input type="email" name="email" />
+      <input type="tel" name="phone" />
+      <input type="checkbox" name="consent" />
       <input type="text" name="bot-field" />
     </form>
   </body>
