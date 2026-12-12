@@ -24,9 +24,3 @@ export const founders = [
     accent: "border-ink",
   },
 ] as const;
-
-export const foundersGroupImage = {
-  futureImage: "/images/founders/founders-together.jpg",
-  futureImageAlt: "Sender+ Co-Founders Gideon Osei Bonsu, Nancy Osei Bonsu, and Francis Gyasi together",
-} as const;
-
