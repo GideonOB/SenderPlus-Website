@@ -150,3 +150,23 @@ Use centrally managed configuration for operational information that may change 
 ## Current status
 
 The Next.js foundation, global shell, design tokens, shared UI primitives, and V1 route placeholders are established. Full page design and content remain intentionally out of scope for this scaffold.
+
+## Pre-launch registration
+
+The homepage has three sections. The hero opens a native dialog manually. Coverage collects demand inline at `/coverage#demand`. Both use `LaunchForm` and the `registerInterest` adapter in `src/lib/launch.ts`. Replace that adapter for a future backend integration. Keep the form definition in `public/__forms.html` synchronized with all fields and increment the consent version if wording changes.
+
+The automatic prompt is enabled by default. Set `NEXT_PUBLIC_LAUNCH_AUTO=false` and rebuild to disable it while keeping manual access. Adjust routes, delay (9 seconds) and dismissal duration (30 days) in `src/lib/launch.ts`. The timer restarts on eligible route changes and skips hidden tabs, open menus or dialogs, active forms and direct demand links. Session storage records display. Local storage records dismissal time and successful registration. Clearing browser data resets those preferences. With blocked storage, suppression lasts only while the root layout stays mounted.
+
+Only current-page utm_source, utm_medium and utm_campaign parameters are submitted when present. Keep campaign values free of personal data. No contact fields are saved to browser storage.
+
+### Netlify release check
+
+1. In the marketing site's Forms settings, enable form detection and redeploy. Verify that both senderplus-help and senderplus-launch-interest appear under Forms. Preserve NEXT_PUBLIC_APP_URL.
+2. Use consented test details in a fresh browser profile for each source. Verify a URL-encoded POST to /__forms.html and a stored submission in Netlify for each. Check source, page-path, consent, consent-version and campaign values. Check spam if missing. Confirm Help still stores separately.
+3. Restrict dashboard access to the team handling leads. Configure notifications if desired. Review and remove test records.
+
+Local Next.js does not store Netlify submissions. Use a Netlify deployment for end-to-end verification. For local checks run npm run lint, npx tsc --noEmit and npm run build with the app URL configured.
+
+### Ghana landscape
+
+Replace the contents of #ghana-landscape in src/app/coverage/page.tsx with the approved responsive media. Keep the surrounding two-column layout, heading and map. Reserve the asset's aspect ratio, load it near the viewport and retain a static poster for reduced motion or failed loading. Provide a pause control for continuous motion and an accessible description if it communicates additional information.

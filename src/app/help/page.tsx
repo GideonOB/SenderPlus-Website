@@ -8,12 +8,12 @@ import { getAppUrl } from "@/lib/app-links";
 const faqItems = [
   { question: "What is Sender+?", answer: "Sender+ is a technology-enabled package delivery company being built to help students, businesses, and everyday senders move packages conveniently within supported areas in Ghana, making package sending and delivery effortless." },
   { question: "Where does Sender+ deliver?", answer: "Sender+ is beginning with same-region delivery. Greater Accra is planned as the first launch market in 2027, with Ashanti planned next. Coverage will progressively expand to other parts of Ghana.", link: { href: "/coverage", label: "Explore the coverage roadmap" } },
-  { question: "Will Sender+ deliver across Ghana?", answer: "Yes, this is the long-term direction. Country-wide coverage coming soon. Coverage will expand progressively, so this should not be interpreted as nationwide availability today." },
-  { question: "Will Sender+ offer delivery between regions?", answer: "The initial service model focuses on delivery within individual regions. Inter-regional delivery is part of Sender+’s longer-term vision as the regional network grows. Inter-regional delivery infrastructure: loading." },
+  { question: "Will Sender+ deliver across Ghana?", answer: "Nationwide coverage is a long-term goal. We plan to expand region by region." },
+  { question: "Will Sender+ offer delivery between regions?", answer: "The initial service model focuses on delivery within individual regions. Inter-regional delivery is part of Sender+’s longer-term vision as the regional network grows." },
   { question: "Can students use Sender+?", answer: "Yes. Students are one of Sender+’s core audiences. The service is being built for packages, bags, foodstuffs, personal belongings, and other campus-related delivery needs within supported areas.", link: { href: "/students", label: "Explore Sender+ for Students" } },
   { question: "Can businesses use Sender+?", answer: "Yes. Sender+ is designed to help online sellers, shops, entrepreneurs, SMEs, and growing businesses move customer orders within supported areas.", link: { href: "/business", label: "Explore Sender+ for Business" } },
-  { question: "How do I send a package?", answer: "Continue to the standalone Sender+ sending experience to get started.", link: { href: getAppUrl("send"), label: "Send a Package" } },
-  { question: "How do I track a package?", answer: "Continue to the standalone Sender+ tracking experience to follow your package.", link: { href: getAppUrl("track"), label: "Track a Package" } },
+  { question: "How do I send a package?", answer: "At launch, use the Sender+ sending experience to get started.", link: { href: getAppUrl("send"), label: "Send a Package" } },
+  { question: "How do I track a package?", answer: "At launch, use the Sender+ tracking experience to follow your package.", link: { href: getAppUrl("track"), label: "Track a Package" } },
   { question: "What can I send?", answer: "Package requirements and accepted-item guidance will be provided as Sender+ service policies are finalized. Sender+ should not be used to transport prohibited, illegal, dangerous, or restricted items." },
 ] as const;
 

@@ -1,3 +1,4 @@
+import { LaunchProvider } from "@/components/sections/launch-modal";
 import type { Metadata } from "next";
 import { Footer } from "@/components/layout/footer";
 import { Navbar } from "@/components/navigation/navbar";
@@ -14,9 +15,11 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="min-h-screen antialiased">
         <a href="#main-content" className="fixed left-4 top-3 z-50 -translate-y-20 bg-ink px-4 py-3 text-sm font-bold text-white transition-transform focus:translate-y-0">Skip to content</a>
         <div className="flex min-h-screen flex-col">
-          <Navbar />
-          <main id="main-content" className="flex-1">{children}</main>
-          <Footer />
+          <LaunchProvider>
+            <Navbar />
+            <main id="main-content" className="flex-1">{children}</main>
+            <Footer />
+          </LaunchProvider>
         </div>
       </body>
     </html>
