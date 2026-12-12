@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { Metadata } from "next";
 import { Button } from "@/components/ui/button";
@@ -12,11 +13,22 @@ export const metadata: Metadata = {
 
 export default function StudentsPage() {
   return <>
-    <section className="bg-ink py-16 text-white sm:py-24 lg:py-28">
-      <Container>
-        <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-sender-blue">Sender+ for Students</p>
-        <h1 className="mt-5 max-w-5xl font-display text-5xl font-bold leading-[1.02] tracking-[-0.055em] sm:text-7xl lg:text-8xl">Campus life is <span className="text-sender-red">busy</span> enough.<br /><span className="text-sender-blue">Getting your package shouldn’t be.</span></h1>
-        <p className="mt-8 max-w-2xl text-lg leading-8 text-white/72">Sender+ is being built to make moving packages and belongings between pickup points, home, and campus more convenient.</p>
+    <section className="bg-ink py-10 text-white lg:py-16">
+      <Container className="grid items-center gap-8 md:grid-cols-[1.35fr_1fr] lg:gap-16">
+        <div>
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-sender-blue">Sender+ for Students</p>
+          <h1 className="mt-5 text-balance font-display text-5xl font-bold leading-[1.02] tracking-[-0.055em] sm:text-6xl md:text-[min(5.45vw,5rem)]">Campus life is <span className="text-sender-red">busy</span> enough.<br /><span className="text-sender-blue">Getting your package shouldn’t&nbsp;be.</span></h1>
+          <p className="mt-8 max-w-2xl text-lg leading-8 text-white/72">Sender+ is being built to make moving packages and belongings between pickup points, home, and campus more convenient.</p>
+        </div>
+        <Image
+          src="/images/campus-handoff.png"
+          alt="A Sender+ courier handing a parcel to a student on campus"
+          width={1086}
+          height={1448}
+          priority
+          sizes="(min-width:1440px) 545px, (min-width:1024px) calc(43vw - 68px), (min-width:768px) calc(43vw - 41px), (min-width:520px) 480px, calc(100vw - 40px)"
+          className="h-auto w-full max-w-[30rem] justify-self-center md:max-w-none"
+        />
       </Container>
     </section>
 

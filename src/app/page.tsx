@@ -22,11 +22,11 @@ export const metadata: Metadata = {
 export default function Home() {
   return <>
     <section className="relative bg-ink text-white">
-      <div className="relative h-[clamp(13rem,63vw,26rem)] lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[49%]">
-        <Image src="/images/hero-package.jpg" alt="A Sender+ courier holding a parcel beside a branded van" fill priority sizes="(min-width:1024px) 49vw, 100vw" className="object-cover object-[38%_45%]" />
+      <div className="relative aspect-[3/2] lg:aspect-auto lg:absolute lg:inset-y-0 lg:right-0 lg:h-full lg:w-[49%]">
+        <Image src="/images/hero-package.jpg" alt="A Sender+ courier holding a parcel beside a branded van" width={1536} height={1024} priority sizes="(min-width:1024px) 49vw, 100vw" className="h-full w-full object-cover object-[24%_center]" />
       </div>
       <Container>
-        <div className="py-9 sm:py-14 lg:w-1/2 lg:py-24 lg:pr-8">
+        <div className="py-9 sm:py-14 lg:w-1/2 lg:py-12 xl:py-16 lg:pr-8">
           <p className="text-xs font-bold uppercase tracking-[.15em] text-sender-blue">Planned launch · Greater Accra · 2027</p>
           <h1 className="mt-6 text-[clamp(2.7rem,11.8vw,5.75rem)] font-bold leading-[.96] tracking-[-.06em] lg:text-[min(6.25vw,5.75rem)]">Your package.<br /><span className="text-sender-blue">Anywhere in<br />your region.</span><br />Delivered<span className="text-sender-blue">.</span></h1>
           <p className="mt-6 max-w-md leading-7 text-white/80 sm:text-lg">Sender+ is building a simpler, more reliable way for individuals, students and businesses to send and receive packages across Ghana.</p>
@@ -40,7 +40,7 @@ export default function Home() {
     </section>
     <Section>
       <Container className="grid items-center gap-10 md:grid-cols-2 lg:gap-20">
-        <Image src="/images/business_handoff.png" alt="A smiling Sender+ courier handing a parcel to a customer outside a shop" width={1500} height={1000} sizes="(min-width:768px) 46vw, 100vw" className="w-full" />
+        <Image src="/images/residential-handoff.webp" alt="A Sender+ courier handing a parcel to a woman at her front gate" width={1440} height={810} sizes="(min-width:1440px) 632px, (min-width:1024px) calc(50vw - 88px), (min-width:768px) calc(50vw - 52px), (min-width:640px) calc(100vw - 64px), calc(100vw - 40px)" className="h-auto w-full" />
         <div>
           <p className="text-xs font-bold uppercase tracking-[.18em] text-sender-red">What is Sender+?</p>
           <h2 className="mt-4 text-5xl font-bold leading-none tracking-[-.05em] lg:text-6xl">From your door to theirs.</h2>

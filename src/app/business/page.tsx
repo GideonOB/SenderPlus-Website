@@ -54,19 +54,24 @@ export const metadata: Metadata = {
 
 export default function BusinessPage() {
   return <>
-    <section className="relative overflow-hidden bg-ink py-16 text-white sm:py-24 lg:py-28">
+    <section className="relative overflow-hidden bg-ink py-10 text-white sm:py-16 lg:py-24">
       <div aria-hidden="true" className="absolute -right-10 -top-28 select-none font-display text-[22rem] font-black leading-none text-white/[0.025] sm:text-[34rem]">+</div>
-      <Container className="relative">
-        <div className="grid gap-10 lg:grid-cols-[1.18fr_0.82fr] lg:items-end">
-          <div>
-            <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-sender-blue">Sender+ for Business</p>
-            <h1 className="mt-6 max-w-5xl font-display text-[clamp(3.7rem,9vw,8.8rem)] font-bold leading-[0.9] tracking-[-0.07em]">You sell it.<br /><span className="text-sender-red">We deliver it.</span></h1>
-          </div>
-          <div className="max-w-xl border-t border-white/20 pt-7 lg:mb-2 lg:justify-self-end">
-            <p className="text-lg leading-8 text-white/72">Sender+ is designed to help online sellers, shops, entrepreneurs, and growing businesses move customer orders more conveniently within supported areas.</p>
-            <div className="mt-8 flex flex-wrap gap-3"><Button href={getAppUrl("send")} className="bg-sender-red hover:bg-white hover:text-ink">Send a Package</Button><Button href={getAppUrl("track")} variant="secondary" className="border-white/35 text-white hover:border-white hover:bg-white hover:text-ink">Track a Package</Button></div>
-          </div>
+      <Container className="relative grid items-center gap-10 md:grid-cols-2 lg:gap-16">
+        <div>
+          <p className="text-xs font-extrabold uppercase tracking-[0.2em] text-sender-blue">Sender+ for Business</p>
+          <h1 className="mt-6 max-w-5xl font-display text-[min(14vw,6rem)] md:text-[min(7.1vw,6.5rem)] font-bold leading-[0.9] tracking-[-0.07em]">You sell it.<br /><span className="text-sender-red">We deliver it.</span></h1>
+          <p className="mt-7 max-w-xl text-lg leading-8 text-white/72">Sender+ is designed to help online sellers, shops, entrepreneurs, and growing businesses move customer orders more conveniently within supported areas.</p>
+          <div className="mt-8 flex flex-wrap gap-3"><Button href={getAppUrl("send")} className="bg-sender-red hover:bg-white hover:text-ink">Send a Package</Button><Button href={getAppUrl("track")} variant="secondary" className="border-white/35 text-white hover:border-white hover:bg-white hover:text-ink">Track a Package</Button></div>
         </div>
+        <Image
+          src="/images/business_handoff.png"
+          alt="A smiling Sender+ courier exchanging a parcel with a customer outside a shop"
+          width={1536}
+          height={1024}
+          priority
+          sizes="(min-width:1440px) 640px, (min-width:1024px) calc(50vw - 80px), (min-width:768px) calc(50vw - 52px), (min-width:640px) calc(100vw - 64px), calc(100vw - 40px)"
+          className="h-auto w-full"
+        />
       </Container>
     </section>
 
@@ -100,19 +105,8 @@ export default function BusinessPage() {
           </div>
           <p className="max-w-xl text-lg leading-8 text-ink/75">Customers do not always separate the product from the experience of receiving it. A smooth handoff can make the entire business feel more professional.</p>
         </header>
-        <div className="mt-12 grid items-center gap-10 sm:mt-16 lg:grid-cols-[1.4fr_1fr] xl:grid-cols-[1.5fr_1fr] xl:gap-16">
-          <div className="relative aspect-[3/2] overflow-hidden">
-            <Image
-              src="/images/business_handoff.png"
-              alt="Sender+ courier handing a package to a business customer"
-              fill
-              sizes="(min-width: 1440px) 768px, (min-width: 1280px) calc(60vw - 96px), (min-width: 1024px) calc(58.333vw - 79.333px), (min-width: 640px) calc(100vw - 64px), calc(100vw - 40px)"
-              className="object-cover"
-            />
-          </div>
-          <div className="divide-y divide-ink/25 border-y border-ink/25">
-            {brandExperience.map(([title, copy], index) => <article key={title} className="grid grid-cols-[2.5rem_1fr] gap-x-3 gap-y-2 py-6 sm:grid-cols-[3.5rem_0.55fr_1fr] sm:items-center lg:grid-cols-[2rem_1fr] lg:items-start lg:py-5"><span className="text-xs font-bold lg:pt-2">0{index + 1}</span><h3 className="font-display text-xl font-bold sm:text-2xl">{title}</h3><p className="col-start-2 text-sm leading-6 text-ink/70 sm:col-start-auto lg:col-start-2">{copy}</p></article>)}
-          </div>
+        <div className="mt-12 grid gap-x-10 sm:mt-16 lg:grid-cols-2 xl:gap-x-16">
+        {brandExperience.map(([title, copy], index) => <article key={title} className="grid border-t border-ink/25 grid-cols-[2.5rem_1fr] gap-x-3 gap-y-2 py-6 sm:grid-cols-[3.5rem_0.55fr_1fr] sm:items-center lg:grid-cols-[2rem_1fr] lg:items-start lg:py-5"><span className="text-xs font-bold lg:pt-2">0{index + 1}</span><h3 className="font-display text-xl font-bold sm:text-2xl">{title}</h3><p className="col-start-2 text-sm leading-6 text-ink/70 sm:col-start-auto lg:col-start-2">{copy}</p></article>)}
         </div>
       </Container>
     </Section>
