@@ -130,56 +130,97 @@ function AnthemControl() {
 }
 
 export function GhanaLandscape() {
-  const video = useRef<HTMLVideoElement>(null);
-  const [playing, setPlaying] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const intro = useRef<HTMLVideoElement>(null);
+  const loop = useRef<HTMLVideoElement>(null);
+  const active = useRef<HTMLVideoElement | null>(null);
   const paused = useRef(false);
+  const [playing, setPlaying] = useState(false);
+  const [connected, setConnected] = useState(false);
+  const [failed, setFailed] = useState(false);
+  const [reduced, setReduced] = useState(false);
 
   useEffect(() => {
-    const film = video.current!;
+    const first = intro.current!;
+    const repeat = loop.current!;
     const preference = matchMedia("(prefers-reduced-motion: reduce)");
     let visible = false;
-    paused.current = preference.matches;
+    active.current = first;
+
     function sync() {
+      const film = active.current;
+      if (!film) return;
       if (!visible || paused.current || document.hidden) film.pause();
       else void film.play().catch(() => setPlaying(false));
     }
     function motionChanged() {
       paused.current = preference.matches;
+      setReduced(preference.matches);
       sync();
     }
+    function advance() {
+      // Hold the final intro frame until the connected film is playing.
+      active.current = repeat;
+      sync();
+    }
+    function prepareLoop() {
+      repeat.preload = "auto";
+      repeat.load();
+    }
+    motionChanged();
+    first.addEventListener("playing", prepareLoop, { once: true });
+    first.addEventListener("ended", advance);
     const observer = new IntersectionObserver(([entry]) => {
       visible = entry.isIntersecting;
       sync();
     });
-    observer.observe(film);
+    observer.observe(first);
     preference.addEventListener("change", motionChanged);
     document.addEventListener("visibilitychange", sync);
     return () => {
       observer.disconnect();
+      first.removeEventListener("playing", prepareLoop);
+      first.removeEventListener("ended", advance);
       preference.removeEventListener("change", motionChanged);
       document.removeEventListener("visibilitychange", sync);
-      film.pause();
+      active.current = null;
+      first.pause();
+      repeat.pause();
     };
   }, []);
 
   function toggleMotion() {
-    const film = video.current!;
+    const film = active.current;
+    if (!film) return;
     paused.current = !film.paused;
     if (paused.current) film.pause();
     else void film.play().catch(() => setPlaying(false));
   }
+
+  function unavailable() {
+    paused.current = true;
+    active.current?.pause();
+    setFailed(true);
+  }
+
   const label = playing ? "Pause animation" : "Play animation";
   return (
     <figure id="ghana-landscape" className="scroll-mt-24 w-full overflow-hidden rounded-2xl bg-charcoal">
-      <div className="aspect-square bg-cover" style={{ backgroundImage: "url(/maps/connected-ghana.webp)" }}>
-        <video ref={video} muted loop playsInline preload="none" poster="/maps/connected-ghana.webp"
-          className={failed ? "invisible" : "block size-full"}
-          aria-label="An illustration of our vision for Ghana. Delivery vans travel through a miniature landscape as gold lines connect communities."
-          onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)}
-          onError={() => setFailed(true)}>
+      <div className="relative aspect-square bg-cover" role="img"
+        aria-label="Our nationwide vision. Two delivery vans travel across a miniature Ghana as gold lines progressively connect communities."
+        style={failed ? { backgroundImage: "url(/maps/connected-ghana.webp)" } : undefined}>
+        <video ref={intro} muted playsInline preload="none" aria-hidden="true"
+          poster={reduced ? "/maps/connected-ghana.webp" : "/maps/connected-ghana-opening.webp"}
+          className={failed || connected ? "absolute inset-0 size-full opacity-0" : "absolute inset-0 size-full"}
+          onPlaying={() => setPlaying(true)} onPause={() => setPlaying(false)} onError={event => { if (event.target === event.currentTarget) unavailable(); }}>
+          <source src="/maps/connected-ghana-intro.webm" type="video/webm"/>
+          <source src="/maps/connected-ghana-intro.mp4" type="video/mp4" onError={unavailable}/>
+        </video>
+        <video ref={loop} muted loop playsInline preload="none" aria-hidden="true"
+          className={failed || !connected ? "absolute inset-0 size-full opacity-0" : "absolute inset-0 size-full"}
+          onPlaying={() => { setConnected(true); setPlaying(true); }}
+          onPause={() => setPlaying(false)} onError={event => { if (event.target === event.currentTarget) unavailable(); }}>
           <source src="/maps/connected-ghana.webm" type="video/webm"/>
-          <source src="/maps/connected-ghana.mp4" type="video/mp4" onError={() => setFailed(true)}/>
+          <source src="/maps/connected-ghana.mp4" type="video/mp4" onError={unavailable}/>
         </video>
       </div>
       <figcaption className="relative flex items-center gap-2 px-4 py-3 text-white">
