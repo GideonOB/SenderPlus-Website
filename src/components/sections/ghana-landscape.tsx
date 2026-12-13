@@ -224,7 +224,7 @@ export function GhanaLandscape() {
         </video>
       </div>
       <figcaption className="relative flex items-center gap-2 py-3 text-white">
-        <span className="mr-auto text-sm font-semibold">Our goal is to reach all 16 regions.</span>
+        <span className="mr-auto text-sm font-semibold">Long-term vision · Future coverage</span>
         {!failed && <button type="button" className={control} title={label} aria-label={label} onClick={toggleMotion}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
             <path d={playing ? "M5 4h5v16H5zm9 0h5v16h-5z" : "M6 3v18l15-9z"}/>
