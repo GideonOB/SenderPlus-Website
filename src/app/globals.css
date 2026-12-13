@@ -67,3 +67,19 @@ html:has(.launch-dialog[open]) { overflow: hidden; }
 @starting-style {
   .launch-dialog[open] { opacity: 0; transform: translateY(12px); }
 }
+
+/* The film has a clear perimeter. Blend codec rounding into the same
+   charcoal on all four edges, without masking the map or controls. */
+.ghana-studio {
+  --studio: #172329;
+  background-color: var(--studio);
+}
+.ghana-film::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(to right, var(--studio), transparent 3%, transparent 97%, var(--studio)),
+    linear-gradient(to bottom, var(--studio), transparent 3%, transparent 97%, var(--studio));
+}

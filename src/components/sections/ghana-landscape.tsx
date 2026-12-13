@@ -204,8 +204,8 @@ export function GhanaLandscape() {
 
   const label = playing ? "Pause animation" : "Play animation";
   return (
-    <figure id="ghana-landscape" className="scroll-mt-24 w-full overflow-hidden rounded-2xl bg-charcoal">
-      <div className="relative aspect-square bg-cover" role="img"
+    <figure id="ghana-landscape" className="scroll-mt-24 w-full">
+      <div className="ghana-film relative aspect-square bg-cover" role="img"
         aria-label="Our nationwide vision. Two delivery vans travel across a miniature Ghana as gold lines progressively connect communities."
         style={failed ? { backgroundImage: "url(/maps/connected-ghana.webp)" } : undefined}>
         <video ref={intro} muted playsInline preload="none" aria-hidden="true"
@@ -223,7 +223,7 @@ export function GhanaLandscape() {
           <source src="/maps/connected-ghana.mp4" type="video/mp4" onError={unavailable}/>
         </video>
       </div>
-      <figcaption className="relative flex items-center gap-2 px-4 py-3 text-white">
+      <figcaption className="relative flex items-center gap-2 py-3 text-white">
         <span className="mr-auto text-sm font-semibold">Our goal is to reach all 16 regions.</span>
         {!failed && <button type="button" className={control} title={label} aria-label={label} onClick={toggleMotion}>
           <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">

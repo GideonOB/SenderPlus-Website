@@ -169,9 +169,11 @@ Local Next.js does not store Netlify submissions. Use a Netlify deployment for e
 
 ### Ghana landscape
 
+Prompt 6 is the final planned release of this brand asset. Use `background-color: #172329` on the entire surrounding section. The existing `.ghana-studio` section sets this color and the `.ghana-film::after` overlay blends the outer 3% into the same shade to absorb small video decoding differences. Keep that overlay inside the square wrapper, away from the controls. Retain the full scene without a card, border, radius or crop. The same classes can be reused in a future hero. The current placement remains under the nationwide vision.
+
 The nationwide vision section on `/coverage#ghana-landscape` uses `src/components/sections/ghana-landscape.tsx`. The component plays a 20-second introduction once per mount and preloads a separate 20-second connected loop after playback starts. The final intro frame stays visible until the loop starts. Pausing and scrolling away preserve the current phase. The animation pauses in a hidden tab. Reduced motion starts with the connected poster and allows manual playback. Both videos are silent.
 
-Copy the SenderPlus-Animations showcase files to `public/maps/`. Map `intro.{webm,mp4}` to `connected-ghana-intro.{webm,mp4}`, `loop.{webm,mp4}` to `connected-ghana.{webm,mp4}`, `opening.webp` to `connected-ghana-opening.webp` and `poster.webp` to `connected-ghana.webp`. Keep all six files in sync.
+Copy the SenderPlus-Animations showcase files to `public/maps/`. Map `intro.{webm,mp4}` to `connected-ghana-intro.{webm,mp4}`, `loop.{webm,mp4}` to `connected-ghana.{webm,mp4}`, `opening.webp` to `connected-ghana-opening.webp` and `poster.webp` to `connected-ghana.webp`. Keep all six files in sync. Use the silent 864 × 864 BT.709 4:2:0 versions at 24 fps. Serve WebM first, MP4 as fallback, with the correct MIME types and byte range support. Keep the archival master out of the web bundle. Validate both formats and posters after any CDN transcoding.
 
 The speaker button assigns the audio source on first activation. Playback fades to 25% over 850 ms. Muting fades out over 320 ms and pauses in place. Resume continues from there, and replay starts at zero after natural completion. Hiding the page pauses playback. Leaving the route releases the audio. The video loop never seeks or restarts the anthem.
 

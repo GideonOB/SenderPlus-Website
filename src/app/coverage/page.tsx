@@ -40,7 +40,7 @@ export default function CoveragePage() {
         <CoverageForm />
       </Container>
     </Section>
-    <Section className="bg-ink text-white">
+    <Section className="ghana-studio text-white">
       <Container className="grid items-center gap-10 lg:grid-cols-2">
         <div>
           <p className="text-xs font-bold uppercase tracking-[.18em] text-sender-blue">Our nationwide vision</p>
