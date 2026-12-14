@@ -1,0 +1,13 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+# The maps are built offline. Their published SVGs, images, films and all site code still trigger builds.
+# If Git cannot compare two distinct revisions, allow a full build.
+[context.production]
+  ignore = '''
+    test -n "$CACHED_COMMIT_REF" && test -n "$COMMIT_REF" || exit 1
+    test "$CACHED_COMMIT_REF" != "$COMMIT_REF" || exit 1
+    git diff --quiet "$CACHED_COMMIT_REF" "$COMMIT_REF" -- :/ \
+      ':(top,exclude).github/' ':(top,exclude)AGENTS.md' ':(top,exclude)README.md' \
+      ':(top,exclude)BRAND_GUIDE.md' ':(top,exclude)MAPS.md' ':(top,exclude)WEBSITE_SPEC.md' \
+      ':(top,exclude).env.example' ':(top,exclude)scripts/districts.py' || exit 1
+  '''
